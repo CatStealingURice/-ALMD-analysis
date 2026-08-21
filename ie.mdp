@@ -1,0 +1,56 @@
+title                   = Production MD (GROMOS Reaction-Field)
+
+; Preprocessing
+define                  = 
+
+; Run control
+integrator              = md
+nsteps                  = 100000000     ; 400ns 200,000,000 steps
+dt                      = 0.002
+
+; Output control (reduced frequency for long runs)
+nstxout-compressed      = 50000         ; Save coordinates every 100 ps
+nstlog                  = 50000         ; Update log file every 100 ps
+nstenergy               = 50000         ; Save energies every 100 ps
+
+; Constraints
+constraints             = all-bonds
+constraint_algorithm    = lincs
+
+; This run continues from the NPT step
+continuation            = yes
+
+; Neighbor searching and non-bonded interactions (same as equilibration)
+cutoff-scheme           = Verlet
+ns_type                 = grid
+nstlist                 = 20
+pbc                     = xyz
+rcoulomb                = 1.4
+rvdw                    = 1.4
+
+; Electrostatics (same as equilibration)
+coulombtype             = Reaction-Field
+epsilon_r               = 66
+epsilon_rf              = 0
+
+; Temperature coupling (same as equilibration)
+tcoupl                  = V-rescale
+tc-grps                 = non-Water     SOL
+tau_t                   = 0.1           0.1
+ref_t                   = 363           363
+
+; Pressure coupling (same as NPT)
+pcoupl                  = C-rescale
+pcoupltype              = isotropic
+tau_p                   = 5.0
+ref_p                   = 1.0
+compressibility         = 4.5e-5
+refcoord_scaling        = com
+
+; No new velocities are generated
+gen_vel                 = no
+
+; Pull code settings
+pull                     = no
+
+energygrps = AMY LINP

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article and code release."
+type: software
+title: "ALMD analysis workflow"
+version: "1.0.0"
+date-released: "2026-08-20"
+authors:
+  - family-names: Zheng
+    given-names: Xin
+  - family-names: Zheng
+    given-names: Chengwei
+  - family-names: Wang
+    given-names: Yong
+  - family-names: Xie
+    given-names: Yuxin
+license: MIT
+repository-code: "https://github.com/OWNER/ALMD-analysis-workflow"
