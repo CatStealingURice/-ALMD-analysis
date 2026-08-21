@@ -4,7 +4,7 @@ Minimal public analysis code for **ALMD (Amylose-Linoleic Acid Molecular Dynamic
 
 ## Public scope
 
-This repository contains only the scripts needed to regenerate the trajectory-derived descriptors discussed in the associated manuscript. Coordinate builders, private batch configuration, workstation paths, raw source templates, and simulation-launch automation are intentionally excluded.
+This repository contains only the scripts needed to regenerate the trajectory-derived descriptors discussed in the associated manuscript.
 
 ## Files
 
